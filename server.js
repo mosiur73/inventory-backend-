@@ -11,14 +11,13 @@ const startServer = async () => {
 
     // Start Express server
     app.listen(PORT, () => {
-      console.log("━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━");
-      console.log(`🚀 Server running on port ${PORT}`);
-      console.log(`🌍 Environment : ${process.env.NODE_ENV || "development"}`);
-      console.log(`📡 API Base URL: http://localhost:${PORT}/api`);
-      console.log("━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━");
+     
+      console.log(` Server running on port ${PORT}`);
+      console.log(` Environment : ${process.env.NODE_ENV || "development"}`);
+     
     });
   } catch (error) {
-    console.error("❌ Failed to start server:", error.message);
+    console.error(" Failed to start server:", error.message);
     process.exit(1);
   }
 };

@@ -2,7 +2,7 @@ const express = require("express");
 const cors = require("cors");
 const errorMiddleware = require("./middleware/error.middleware");
 
-// ── Route Imports ──────────────────────────────────────────────
+
 const authRoute        = require("./modules/auth/auth.route");
 const categoryRoute    = require("./modules/category/category.route");
 const productRoute     = require("./modules/product/product.route");
@@ -13,7 +13,6 @@ const activityLogRoute = require("./modules/activityLog/activityLog.route");
 
 const app = express();
 
-// ── Global Middleware ──────────────────────────────────────────
 app.use(cors({
   origin: process.env.CLIENT_URL || "*",
   methods: ["GET", "POST", "PUT", "PATCH", "DELETE"],
@@ -23,7 +22,6 @@ app.use(cors({
 app.use(express.json());
 app.use(express.urlencoded({ extended: true }));
 
-// ── Health Check ───────────────────────────────────────────────
 app.get("/", (req, res) => {
   res.json({
     success: true,
@@ -42,7 +40,6 @@ app.get("/api/health", (req, res) => {
   });
 });
 
-// ── API Routes ─────────────────────────────────────────────────
 app.use("/api/auth",           authRoute);
 app.use("/api/categories",     categoryRoute);
 app.use("/api/products",       productRoute);
@@ -51,7 +48,6 @@ app.use("/api/restock",        restockRoute);
 app.use("/api/dashboard",      dashboardRoute);
 app.use("/api/activity-logs",  activityLogRoute);
 
-// ── 404 Handler ────────────────────────────────────────────────
 app.use((req, res) => {
   res.status(404).json({
     success: false,

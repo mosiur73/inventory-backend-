@@ -1,6 +1,5 @@
 /**
  * Global error handling middleware
- * Catches all errors forwarded via next(error)
  */
 const errorMiddleware = (err, req, res, next) => {
   let statusCode = err.statusCode || 500;
