@@ -18,7 +18,6 @@ const createProduct = asyncHandler(async (req, res) => {
 
 /**
  * GET /api/products
- * Supports: ?search=iphone&category=id&status=Active&page=1&limit=10
  */
 const getAllProducts = asyncHandler(async (req, res) => {
   const { search, category, status, page, limit } = req.query;
